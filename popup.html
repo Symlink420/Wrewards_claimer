@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Wrewards Auto-Claimer</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="wrapper">
+    <div class="main-header">
+      <img class="header-logo" src="https://wrewards.com/images/HeaderComponent/mobile_logo.svg" alt="Wrewards Logo">
+      <h1>Wrewards Claimer</h1>
+    </div>
+
+    <div class="card main-toggle-card">
+      <div class="toggle-container">
+        <div class="status-indicator">
+          <span id="statusText">Disabled</span>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="enableAutoClaim">
+          <span class="slider">
+            <svg class="icon-off" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+            <svg class="icon-on" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          </span>
+        </label>
+      </div>
+    </div>
+
+    <div class="card" id="status-card">
+      <h2>Case Status</h2>
+      <div id="caseStatus">
+        <div class="case-status-item">
+          <span class="case-name">Minute</span>
+          <span class="case-info" id="minuteStatus">Loading...</span>
+        </div>
+        <div class="case-status-item">
+          <span class="case-name">Hourly</span>
+          <span class="case-info" id="hourlyStatus">Loading...</span>
+        </div>
+        <div class="case-status-item">
+          <span class="case-name">Daily</span>
+          <span class="case-info" id="dailyStatus">Loading...</span>
+        </div>
+        <div class="case-status-item">
+          <span class="case-name">Weekly</span>
+          <span class="case-info" id="weeklyStatus">Loading...</span>
+        </div>
+        <div class="case-status-item">
+          <span class="case-name">Daily Claimer</span>
+          <span class="case-info" id="dailyClaimerStatus">Loading...</span>
+        </div>
+        <div class="case-status-item">
+          <span class="case-name">7-Day Calendar</span>
+          <span class="case-info" id="calendarRewardsStatus">Loading...</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" id="history-card">
+      <div class="card-header">
+        <h2>Claim History</h2>
+        <button id="clearHistoryButton" class="clear-button">Clear Data</button>
+      </div>
+      <div class="card-content">
+        <ul id="historyList"></ul>
+        <div id="pagination" class="pagination" style="display: none;">
+          <button id="prevPage" class="pagination-btn" disabled>
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+            Previous
+          </button>
+          <div class="pagination-info">
+            <span id="pageInfo">Page 1</span>
+          </div>
+          <button id="nextPage" class="pagination-btn">
+            Next
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="settings-button-wrapper">
+      <button class="toggle-settings-button" id="toggleSettingsButton">
+        <span class="front">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 0 2l-.15.08a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.38a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1 0-2l.15-.08a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+          Settings
+        </span>
+        <span class="back">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"></path></svg>
+          Close
+        </span>
+      </button>
+    </div>
+
+    <div id="settingsSection" class="card" style="display: none;">
+      <h2>Settings</h2>
+      <div class="setting-item">
+        <label for="pollingFrequency">Polling Frequency (seconds):</label>
+        <div class="input-group">
+          <input type="number" id="pollingFrequency" min="5" value="10">
+        </div>
+      </div>
+      <h3>Auto-Claim Types</h3>
+      <div class="setting-item">
+        <label for="claimMinute">Minute Cases:</label>
+        <label class="switch">
+          <input type="checkbox" id="claimMinute">
+          <span class="slider round"></span>
+        </label>
+      </div>
+      <div class="setting-item">
+        <label for="claimHourly">Hourly Cases:</label>
+        <label class="switch">
+          <input type="checkbox" id="claimHourly">
+          <span class="slider round"></span>
+        </label>
+      </div>
+      <div class="setting-item">
+        <label for="claimDaily">Daily Cases:</label>
+        <label class="switch">
+          <input type="checkbox" id="claimDaily">
+          <span class="slider round"></span>
+        </label>
+      </div>
+      <div class="setting-item">
+        <label for="claimWeekly">Weekly Cases:</label>
+        <label class="switch">
+          <input type="checkbox" id="claimWeekly">
+          <span class="slider round"></span>
+        </label>
+      </div>
+      <div class="setting-item">
+        <label for="claimDailyClaimer">Daily Claimer Banner:</label>
+        <label class="switch">
+          <input type="checkbox" id="claimDailyClaimer">
+          <span class="slider round"></span>
+        </label>
+      </div>
+      <div class="setting-item">
+        <label for="claimCalendarRewards">7-Day Calendar Rewards:</label>
+        <label class="switch">
+          <input type="checkbox" id="claimCalendarRewards">
+          <span class="slider round"></span>
+        </label>
+      </div>
+      <h3>Notifications</h3>
+      <div class="setting-item">
+        <label for="enableNotifications">Browser Notifications:</label>
+        <label class="switch">
+          <input type="checkbox" id="enableNotifications">
+          <span class="slider round"></span>
+        </label>
+      </div>
+      <div class="setting-item">
+        <label for="enableSound">Sound on Claim:</label>
+        <label class="switch">
+          <input type="checkbox" id="enableSound">
+          <span class="slider round"></span>
+        </label>
+      </div>
+      <div class="button-group">
+        <button id="saveSettings">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path><polyline points="17 21 17 13 7 13 7 21"></polyline><polyline points="7 3 7 8 15 8"></polyline></svg>
+          Save
+        </button>
+        <button id="exportSettings">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+          Export
+        </button>
+        <button id="importSettings">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+          Import
+        </button>
+      </div>
+    </div>
+  </div>
+  <div id="message" style="display: none;"></div>
+  <input type="file" id="importFile" accept=".json" style="display: none;">
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Wrewards Auto-Claimer Settings</title>
+  <link rel="stylesheet" href="popup.css">
+  <style>
+    body { width: 400px; padding: 20px; }
+    .setting-item { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; background-color: var(--card-bg); padding: 10px; border-radius: 8px; border: 1px solid var(--card-border); }
+    .setting-item label { flex-grow: 1; margin-right: 10px; }
+    .input-group input[type="number"] { width: 70px; padding: 5px; border-radius: 4px; border: 1px solid var(--card-border); background: var(--background); color: var(--foreground); }
+    .button-group { margin-top: 20px; text-align: center; }
+    .button-group button { margin: 0 5px; }
+    #message { text-align: center; margin-top: 15px; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <h1>Settings</h1>
+  <div class="setting-item">
+    <label for="pollingFrequency">Polling Frequency (seconds):</label>
+    <div class="input-group">
+      <input type="number" id="pollingFrequency" min="5" value="10">
+      <span>seconds</span>
+    </div>
+  </div>
+  <h2>Auto-Claim Specific Case Types</h2>
+  <div class="setting-item">
+    <label for="claimMinute">Minute Cases:</label>
+    <label class="switch">
+      <input type="checkbox" id="claimMinute">
+      <span class="slider round"></span>
+    </label>
+  </div>
+  <div class="setting-item">
+    <label for="claimHourly">Hourly Cases:</label>
+    <label class="switch">
+      <input type="checkbox" id="claimHourly">
+      <span class="slider round"></span>
+    </label>
+  </div>
+  <div class="setting-item">
+    <label for="claimDaily">Daily Cases:</label>
+    <label class="switch">
+      <input type="checkbox" id="claimDaily">
+      <span class="slider round"></span>
+    </label>
+  </div>
+  <div class="setting-item">
+    <label for="claimWeekly">Weekly Cases:</label>
+    <label class="switch">
+      <input type="checkbox" id="claimWeekly">
+      <span class="slider round"></span>
+    </label>
+  </div>
+  <div class="setting-item">
+    <label for="claimDailyClaimer">Daily Claimer Banner:</label>
+    <label class="switch">
+      <input type="checkbox" id="claimDailyClaimer">
+      <span class="slider round"></span>
+    </label>
+  </div>
+  <div class="setting-item">
+    <label for="claimCalendarRewards">7-Day Calendar Rewards:</label>
+    <label class="switch">
+      <input type="checkbox" id="claimCalendarRewards">
+      <span class="slider round"></span>
+    </label>
+  </div>
+  <h2>Notifications</h2>
+  <div class="setting-item">
+    <label for="enableNotifications">Enable Browser Notifications:</label>
+    <label class="switch">
+      <input type="checkbox" id="enableNotifications">
+      <span class="slider round"></span>
+    </label>
+  </div>
+  <div class="setting-item">
+    <label for="enableSound">Play Sound on Claim:</label>
+    <label class="switch">
+      <input type="checkbox" id="enableSound">
+      <span class="slider round"></span>
+    </label>
+  </div>
+  <div class="button-group">
+    <button id="saveSettings">Save Settings</button>
+    <button id="exportSettings">Export Settings</button>
+    <button id="importSettings">Import Settings</button>
+    <input type="file" id="importFile" accept=".json" style="display: none;">
+  </div>
+  <div id="message"></div>
+  <script src="options.js"></script>
+</body>
+</html>

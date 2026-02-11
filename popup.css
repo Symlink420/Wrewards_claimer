@@ -1,0 +1,678 @@
+/* --- CSS Variables (Theme) --- */
+:root {
+  --background: hsl(222, 47%, 11%); /* #111827 */
+  --card-bg: hsla(222, 41%, 15%, 0.5); /* #1a223380 */
+  --card-border: hsla(215, 20%, 65%, 0.15);
+  --foreground: hsl(210, 40%, 98%); /* #f8fafc */
+  --muted-foreground: hsl(215, 20%, 65%); /* #94a3b8 */
+
+  --green: hsl(136, 65%, 51%); /* #50fa7b */
+  --yellow: hsl(60, 84%, 71%); /* #f1fa8c */
+  --cyan: hsl(195, 84%, 71%); /* #8be9fd */
+  --pink: hsl(326, 96%, 72%); /* #ff79c6 */
+  --red: hsl(0, 100%, 67%); /* #ff5555 */
+  --grey: hsl(225, 21%, 40%); /* #5a647e */
+
+  --shadow-color: hsla(222, 47%, 11%, 0.5);
+  --radius: 16px;
+  
+  /* Additional variables for pagination and text */
+  --card-background: var(--card-bg);
+  --card-hover: hsla(222, 41%, 20%, 0.5);
+  --accent: var(--cyan);
+  --text-color-primary: var(--foreground);
+  --text-color-secondary: var(--muted-foreground);
+  --border-color: var(--card-border);
+}
+
+/* --- Global Styles --- */
+* { box-sizing: border-box; }
+body {
+  width: 400px;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  font-size: 14px;
+  overflow: hidden;
+}
+.wrapper { padding: 20px; }
+
+/* --- Header --- */
+.main-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 25px;
+  flex-wrap: wrap; /* Allow wrapping on very small screens */
+}
+.header-logo { 
+  width: 32px; 
+  height: 32px; 
+  object-fit: contain;
+  filter: brightness(0) invert(1); /* Makes the logo white to match the theme */
+  transition: filter 0.3s ease;
+  flex-shrink: 0; /* Prevent logo from shrinking */
+}
+
+.header-logo:hover {
+  filter: brightness(0) invert(1) drop-shadow(0 0 8px var(--cyan));
+}
+
+/* Fallback styling if logo fails to load */
+.header-logo:not([src]), .header-logo[src=""], .header-logo[src*="error"] {
+  display: none;
+}
+
+/* Alternative fallback icon if logo fails to load */
+.main-header:has(.header-logo:not([src]))::before,
+.main-header:has(.header-logo[src=""])::before,
+.main-header:has(.header-logo[src*="error"])::before {
+  content: '\01F381';
+  font-size: 32px;
+  margin-right: 12px;
+}
+h1 { font-size: 22px; font-weight: 600; color: var(--foreground); }
+h2 {
+  color: var(--foreground);
+  font-size: 16px; font-weight: 500;
+  margin-bottom: 15px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--card-border);
+}
+
+/* --- Card Layout (Glassmorphism) --- */
+.card {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  padding: 20px;
+  margin-bottom: 20px;
+  border: 1px solid var(--card-border);
+  box-shadow: 0 8px 32px 0 var(--shadow-color);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  position: relative;
+  overflow: hidden;
+  transition: background 0.5s ease;
+}
+
+/* --- Main Toggle Card --- */
+.main-toggle-card.active {
+  background: radial-gradient(circle at 100% 0%, hsla(136, 65%, 51%, 0.2), transparent 50%),
+              var(--card-bg);
+}
+
+/* --- Toggle Container & Status Indicator --- */
+.toggle-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.status-indicator {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.status-indicator::before {
+  content: '';
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: var(--red);
+  box-shadow: 0 0 8px var(--red);
+  transition: all 0.5s ease;
+}
+
+.status-indicator.active::before {
+  background-color: var(--green);
+  box-shadow: 0 0 12px var(--green);
+}
+
+#statusText {
+  font-weight: 600;
+  font-size: 16px;
+  color: var(--muted-foreground);
+  transition: color 0.5s ease;
+}
+
+.status-indicator.active #statusText {
+  color: var(--foreground);
+}
+
+/* --- Modern Switch --- */
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 60px;
+  height: 32px;
+  flex-shrink: 0;
+}
+.switch input { opacity: 0; width: 0; height: 0; }
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  inset: 0;
+  background-color: hsl(225, 21%, 20%);
+  border: 1px solid var(--card-border);
+  transition: all .4s cubic-bezier(0.76, 0, 0.24, 1);
+  border-radius: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 6px;
+}
+
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 24px;
+  width: 24px;
+  left: 3px;
+  top: 3px;
+  background-color: var(--muted-foreground);
+  transition: all .4s cubic-bezier(0.76, 0, 0.24, 1);
+  border-radius: 50%;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+input:checked + .slider {
+  background-color: hsla(136, 65%, 51%, 0.2);
+  border-color: hsla(136, 65%, 51%, 0.5);
+}
+
+input:checked + .slider:before {
+  transform: translateX(28px);
+  background-color: var(--green);
+}
+
+/* Switch Icons */
+.slider svg {
+  color: var(--muted-foreground);
+  transition: all 0.4s ease;
+}
+.icon-off { opacity: 1; transform: scale(1); margin-left: 24px;}
+.icon-on { opacity: 0; transform: scale(0); }
+
+input:checked + .slider .icon-off { opacity: 0; transform: scale(0); }
+input:checked + .slider .icon-on { opacity: 1; transform: scale(1); color: var(--green); }
+
+
+/* --- Interactive Glow Effect for Cards --- */
+#status-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: radial-gradient(circle at var(--x) var(--y), hsla(195, 84%, 71%, 0.15), transparent 40%);
+  opacity: 0;
+  transition: opacity 0.4s ease-out;
+  pointer-events: none;
+}
+#status-card:hover::before { opacity: 1; }
+
+/* --- Case Status & History --- */
+.case-status-item, .history-item { display: flex; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--card-border); }
+.case-status-item:last-child, .history-item:last-child { border-bottom: none; }
+.case-name, .history-item__type { font-weight: 500; color: var(--foreground); }
+.case-status-item { justify-content: space-between; }
+.case-info { font-weight: 600; display: flex; align-items: center; gap: 8px; }
+.case-info.status-available { color: var(--green); }
+.case-info.status-cooldown { color: var(--yellow); }
+.case-info.status-claimed { color: var(--cyan); }
+.case-info.status-disabled { color: var(--grey); }
+.case-info::before { content: ''; width: 10px; height: 10px; border-radius: 50%; background-color: currentColor; }
+.case-info.status-loading::before { display: none; }
+
+#claimHistory { max-height: 180px; overflow-y: auto; }
+#historyList { list-style: none; }
+.history-item__content { display: flex; flex-direction: column; }
+.history-item__timestamp { font-size: 12px; color: var(--muted-foreground); }
+.history-item__icon {
+  width: 40px; height: 40px;
+  flex-shrink: 0;
+  margin-right: 15px;
+  border-radius: 8px;
+  background-size: 100%;
+  background-position: center;
+  background-repeat: no-repeat;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+.history-item--minute .history-item__icon { 
+  background-color: transparent; 
+  background-image: url("https://wrewards.com/images/Treasury/boxes/minute.png");
+  background-size: contain;
+  border: 2px solid rgba(241, 250, 140, 0.3);
+  position: relative;
+}
+.history-item--hourly .history-item__icon { 
+  background-color: transparent; 
+  background-image: url("https://wrewards.com/images/Treasury/boxes/hourly.png");
+  background-size: contain;
+  border: 2px solid rgba(139, 233, 253, 0.3);
+  position: relative;
+}
+.history-item--daily .history-item__icon { 
+  background-color: transparent; 
+  background-image: url("https://wrewards.com/images/Treasury/boxes/daily.png");
+  background-size: contain;
+  border: 2px solid rgba(80, 250, 123, 0.3);
+  position: relative;
+}
+.history-item--weekly .history-item__icon { 
+  background-color: transparent; 
+  background-image: url("https://wrewards.com/images/Treasury/boxes/weekly.png");
+  background-size: contain;
+  border: 2px solid rgba(255, 121, 198, 0.3);
+  position: relative;
+}
+.history-item--dailyclaimer .history-item__icon { 
+  background-color: transparent; 
+  background-image: url("https://wrewards.com/images/coins/g-coin.svg");
+  background-size: contain;
+  border: 2px solid rgba(241, 250, 140, 0.3);
+  position: relative;
+}
+.history-item--calendarday .history-item__icon { 
+  background-color: transparent; 
+  background-image: url("https://wrewards.com/images/Treasury/points/tiny.png");
+  background-size: contain;
+  border: 2px solid rgba(139, 233, 253, 0.3);
+  position: relative;
+}
+
+/* Hover effects for all history item icons */
+.history-item__icon:hover {
+  transform: scale(1.1);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+  border-color: rgba(255, 255, 255, 0.5);
+}
+
+/* Fallback icons if images fail to load */
+.history-item--minute .history-item__icon.image-error:before,
+.history-item--minute .history-item__icon:not([style*="background-image"]):before {
+  content: '\23F0';
+  font-size: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+}
+
+.history-item--hourly .history-item__icon.image-error:before,
+.history-item--hourly .history-item__icon:not([style*="background-image"]):before {
+  content: '\01F550';
+  font-size: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+}
+
+.history-item--daily .history-item__icon.image-error:before,
+.history-item--daily .history-item__icon:not([style*="background-image"]):before {
+  content: '\01F4C5';
+  font-size: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+}
+
+.history-item--weekly .history-item__icon.image-error:before,
+.history-item--weekly .history-item__icon:not([style*="background-image"]):before {
+  content: '\01F4C6';
+  font-size: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+}
+
+.history-item--dailyclaimer .history-item__icon.image-error:before,
+.history-item--dailyclaimer .history-item__icon:not([style*="background-image"]):before {
+  content: '\01F4B0';
+  font-size: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+}
+
+.history-item--calendarday .history-item__icon.image-error:before,
+.history-item--calendarday .history-item__icon:not([style*="background-image"]):before {
+  content: '\01F4C5';
+  font-size: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+}
+
+/* Ensure fallback icons are visible and properly styled */
+.history-item__icon.image-error {
+  background-image: none !important;
+  background-color: rgba(255, 255, 255, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.history-item__icon.image-error:before {
+  color: var(--foreground);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+/* Force hide any text content that might appear due to encoding issues */
+.history-item__icon {
+  font-size: 0;
+  line-height: 0;
+  overflow: hidden;
+}
+
+.history-item__icon:before {
+  font-size: 20px;
+  line-height: 1;
+}
+
+/* --- 3D Flip Button --- */
+.flip-button-container { perspective: 800px; margin-bottom: 20px; }
+.toggle-settings-button {
+  width: 100%; height: 44px;
+  position: relative;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  transform-style: preserve-3d;
+  transition: transform 0.6s cubic-bezier(0.76, 0, 0.24, 1);
+}
+.toggle-settings-button.flipped {
+  transform: rotateX(90deg);
+}
+.toggle-settings-button .front, .toggle-settings-button .back {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--foreground);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transition: background 0.3s ease;
+}
+.toggle-settings-button .front {
+  background: linear-gradient(45deg, hsl(225, 21%, 30%), hsl(225, 21%, 20%));
+  transform: rotateX(0deg) translateZ(22px);
+}
+.toggle-settings-button .back {
+  background: linear-gradient(45deg, var(--pink), hsl(326, 80%, 60%));
+  transform: rotateX(-90deg) translateZ(22px);
+}
+.toggle-settings-button:hover .front { background: linear-gradient(45deg, hsl(225, 21%, 35%), hsl(225, 21%, 25%)); }
+
+/* --- Settings Section --- */
+#settingsSection { display: none; }
+
+.setting-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  padding: 12px;
+  background-color: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 12px;
+}
+.input-group input[type="number"] {
+  width: 65px;
+  padding: 8px;
+  border-radius: 8px;
+  border: 1px solid var(--card-border);
+  background-color: var(--background);
+  color: var(--foreground);
+  text-align: center;
+  font-size: 14px;
+}
+
+/* --- Modern Settings Buttons --- */
+.button-group {
+  margin-top: 25px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.button-group button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 16px;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--foreground);
+  transition: all 0.2s ease-in-out;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+.button-group button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.4);
+}
+
+.button-group button:active {
+  transform: translateY(0);
+  box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+#saveSettings {
+  background: linear-gradient(45deg, var(--green), hsl(136, 55%, 45%));
+  grid-column: 1 / -1; /* Span full width */
+}
+
+#exportSettings {
+  background: linear-gradient(45deg, var(--cyan), hsl(195, 70%, 60%));
+}
+
+#importSettings {
+  background: linear-gradient(45deg, var(--pink), hsl(326, 80%, 65%));
+}
+
+.clear-button {
+  background: none;
+  border: none;
+  color: var(--text-color-secondary);
+  font-size: 0.9em;
+  font-weight: 500;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 6px;
+  transition: all 0.2s ease;
+}
+
+.clear-button:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  color: #e53e3e; /* Red color on hover for delete action */
+}
+
+/* --- Misc & Scrollbar --- */
+#message {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 12px 20px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 14px;
+  z-index: 1000;
+  animation: slideDown 0.3s ease-out;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+#message.success {
+  background: linear-gradient(135deg, #50fa7b, #8be9fd);
+  color: #282a36;
+}
+
+#message.error {
+  background: linear-gradient(135deg, #ff5555, #ff79c6);
+  color: #fff;
+}
+
+@keyframes slideDown {
+  from {
+    transform: translateX(-50%) translateY(-100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(-50%) translateY(0);
+    opacity: 1;
+  }
+}
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: #282a36; }
+::-webkit-scrollbar-thumb { background: #44475a; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #6272a4; }
+
+.history-item__type {
+  font-weight: 600;
+  color: var(--text-color-primary);
+}
+
+.history-item__timestamp {
+  font-size: 0.8em;
+  color: var(--text-color-secondary);
+}
+
+.history-item__amount {
+  color: #28a745; /* A vibrant green for winnings */
+  font-weight: 600;
+  font-size: 0.9em;
+  white-space: nowrap; /* Prevent ugly wrapping */
+  margin-left: 12px;
+  background: rgba(40, 167, 69, 0.1);
+  padding: 2px 8px;
+  border-radius: 10px;
+}
+
+.no-claims {
+  text-align: center;
+}
+
+.danger-zone {
+  margin-top: 20px;
+  padding-top: 15px;
+  border-top: 1px solid var(--border-color);
+}
+
+.danger-button {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #e53e3e; /* Red border */
+  border-radius: 8px;
+  background: linear-gradient(145deg, rgba(229, 62, 62, 0.1), rgba(229, 62, 62, 0.2));
+  color: #e53e3e; /* Red text */
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.danger-button:hover {
+  background: #e53e3e;
+  color: #fff;
+  box-shadow: 0 4px 15px rgba(229, 62, 62, 0.4);
+  transform: translateY(-2px);
+}
+
+/* --- Pagination Styles --- */
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 20px;
+  padding: 15px 0;
+  border-top: 1px solid var(--card-border);
+}
+
+.pagination-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  background: var(--card-background);
+  border: 1px solid var(--card-border);
+  border-radius: 8px;
+  color: var(--foreground);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.pagination-btn:hover:not(:disabled) {
+  background: var(--card-hover);
+  border-color: var(--accent);
+  transform: translateY(-1px);
+}
+
+.pagination-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.pagination-btn svg {
+  width: 14px;
+  height: 14px;
+}
+
+.pagination-info {
+  font-size: 14px;
+  color: var(--muted-foreground);
+  font-weight: 500;
+}

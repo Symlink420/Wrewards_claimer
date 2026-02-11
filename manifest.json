@@ -1,0 +1,36 @@
+{
+  "manifest_version": 3,
+  "name": "Wrewards Auto-Claimer",
+  "version": "1.0",
+  "description": "Auto-claim Treasury chests, daily claimer, and 7-day calendar rewards on wrewards.com.",
+  "permissions": [
+    "activeTab",
+    "notifications",
+    "storage",
+    "tabs",
+    "webNavigation",
+    "alarms",
+    "scripting"
+  ],
+  "host_permissions": [
+    "https://wrewards.com/treasury/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://wrewards.com/treasury/*"],
+      "js": ["content.js"]
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icon.svg",
+      "48": "icon.svg",
+      "128": "icon.svg"
+    }
+  },
+  "options_page": "options.html"
+}
